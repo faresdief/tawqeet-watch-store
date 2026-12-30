@@ -1,6 +1,6 @@
 /* TAWQEET — store logic: catalog, filters, favourites, cart, order, product page */
 const WA = "201282083162";
-const PL = "[يكمله صاحب المتجر]";
+const SHIP_FEE = 50; /* التوصيل تحت ٢٠٠٠ جنيه */
 const FREE_OVER = 2000; /* من صفحة الأسئلة: الشحن مجاني فوق ٢٠٠٠ جنيه */
 
 const P = [
@@ -118,7 +118,7 @@ function visible() {
 }
 
 function specLine(x) {
-  return [x.mv, x.sp.dia, x.sp.glass].filter(Boolean).join(" · ");
+  return [x.mv, x.sp.dia, x.sp.case, x.sp.glass].filter(Boolean).join(" · ");
 }
 
 function cardHTML(x, i) {
@@ -132,7 +132,7 @@ function cardHTML(x, i) {
       <div class="in">
         <h3>${esc(x.n)}</h3>
         <small>${esc(x.b)}</small>
-        <p class="spec">${esc(specLine(x) || PL)}</p>
+        <p class="spec">${esc(specLine(x) || x.b)}</p>
       </div>
     </a>
     <div class="buy">
@@ -210,7 +210,7 @@ function renderCart() {
   const total = cartTotal();
   const fee = ship(total);
   $("#sumTotal").textContent = money(total);
-  $("#sumShip").innerHTML = fee === 0 ? "مجاني" : (ids.length ? PL : "—");
+  $("#sumShip").innerHTML = fee === 0 ? "مجاني" : (ids.length ? money(SHIP_FEE) : "—");
   $("#sumGrand").textContent = fee === 0 ? money(total) : (ids.length ? money(total) + " + التوصيل" : money(0));
   const order = $("#order");
   order.disabled = !ids.length;
@@ -269,7 +269,7 @@ function buildMessage(o) {
     ...lines,
     "",
     `المجموع: ${total} ج.م`,
-    `رسوم التوصيل: ${fee === 0 ? "مجاني" : PL}`,
+    `رسوم التوصيل: ${fee === 0 ? "مجاني" : money(SHIP_FEE)}`,
     `الإجمالي: ${fee === 0 ? total + " ج.م" : total + " ج.م + التوصيل"}`,
     "",
     `الاسم: ${o.name}`,
@@ -346,39 +346,34 @@ function renderProduct() {
   document.title = `${x.n} — توقيت TAWQEET`;
   $("#pName").textContent = x.n;
   $("#pBrand").textContent = x.b;
-  $("#pSpecLine").textContent = specLine(x) || PL;
+  $("#pSpecLine").textContent = specLine(x) || x.b;
   $("#pPrice").innerHTML = money(x.p) + (x.o ? ` <s>${money(x.o)}</s>` : "");
   $("#pCrumbs").innerHTML = `<a href="index.html">الرئيسية</a> / <a href="index.html#shop">المجموعة</a> / <span>${esc(x.n)}</span>`;
 
-  const shots = [["", x.n], ["خلفي", "صورة خلفية"], ["جانبي (السمك)", "صورة جانبية للسمك"], ["على الإيد", "صورة على الإيد"], ["مقارنة حجم", "صورة مقارنة الحجم"]];
-  $("#pGallery").innerHTML = shots.map((s, i) => i === 0
-    ? `<img class="shot on" src="${x.i}.webp" width="800" height="1000" alt="${esc(x.n)} — ${esc(x.b)}" data-shot="0">`
-    : `<div class="shot ph" data-shot="${i}" role="img" aria-label="${esc(s[1])}: ${PL}"><span>${esc(s[1])}<br><small>${PL}</small></span></div>`).join("");
-  $("#pThumbs").innerHTML = shots.map((s, i) => i === 0
-    ? `<button class="th on" data-th="${i}" aria-label="الصورة ${i + 1}"><img src="${x.i}.webp" width="80" height="100" alt=""></button>`
-    : `<button class="th ph" data-th="${i}" aria-label="الصورة ${i + 1}: ${esc(s[1])} — ${PL}"><span>${esc(s[1])}</span></button>`).join("");
+  $("#pGallery").innerHTML = `<img class="shot on" src="${x.i}.webp" width="800" height="1000" alt="${esc(x.n)} — ${esc(x.b)}" data-shot="0">`;
+  $("#pThumbs").innerHTML = "";
 
   const rows = [
     ["نوع الماكينة", x.mv],
-    ["قطر العلبة", x.sp.dia ? x.sp.dia + " (من غير التاج)" : PL],
-    ["السمك", x.sp.thick || PL],
-    ["عرض الأستيك", x.sp.sw || PL],
-    ["نوع الزجاج", x.sp.glass || PL],
-    ["خامة العلبة", x.sp.case || PL],
-    ["خامة الأستيك", x.sp.strap || PL],
-    ["مقاومة المياه", x.sp.water ? x.sp.water + " — [يكمله صاحب المتجر: الاستخدام المقصود]" : PL],
-    ["الضمان", "سنتين على الماكينة، ومعاها الفاتورة وكارت الضمان"],
-    ["اللي في العلبة", PL],
+    ["قطر العلبة", x.sp.dia ? x.sp.dia + " (من غير التاج)" : ""],
+    ["السمك", x.sp.thick || ""],
+    ["عرض الأستيك", x.sp.sw || ""],
+    ["نوع الزجاج", x.sp.glass || ""],
+    ["خامة العلبة", x.sp.case || ""],
+    ["خامة الأستيك", x.sp.strap || ""],
+    ["مقاومة المياه", x.sp.water || ""],
+    ["الضمان", "١٢ شهر على الماكينة، ومعاها الفاتورة وكارت الضمان"],
+    
     ["المخزون", "متوفر"]
   ];
-  $("#pSpecs").innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  $("#pSpecs").innerHTML = rows.filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
   $("#pDetails").innerHTML = x.d.map(d => `<li>${esc(d)}</li>`).join("");
 
   const total = x.p;
   $("#buyPrice").textContent = money(total);
-  $("#buyShip").innerHTML = total >= FREE_OVER ? "مجاني" : PL;
-  $("#buyTotal").textContent = total >= FREE_OVER ? money(total) : money(total) + " + التوصيل";
-  $("#buyEta").textContent = "٢ إلى ٤ أيام لكل المحافظات — [يكمله صاحب المتجر: القاهرة والجيزة مقابل باقي المحافظات]";
+  $("#buyShip").innerHTML = total >= FREE_OVER ? "مجاني" : money(SHIP_FEE);
+  $("#buyTotal").textContent = money(total >= FREE_OVER ? total : total + SHIP_FEE);
+  $("#buyEta").textContent = "٢ إلى ٤ أيام عمل لكل المحافظات";
   $("#barPrice").textContent = money(x.p);
 
   $("#addBtn").onclick = () => addToCart(x.id);
@@ -394,7 +389,7 @@ function renderProduct() {
     "@context": "https://schema.org", "@type": "Product",
     name: x.n, image: [location.origin + location.pathname.replace(/product\.html$/, "") + x.i + ".webp"],
     sku: "TWQ-" + String(x.id).padStart(3, "0"), brand: { "@type": "Brand", name: "Tawqeet" },
-    description: `${x.n} من توقيت: ${specLine(x) || "ساعة أصلية"}، بضمان سنتين.`,
+    description: `${x.n} من توقيت: ${specLine(x) || "ساعة أصلية"}، بضمان سنة.`,
     offers: { "@type": "Offer", price: String(x.p), priceCurrency: "EGP", availability: "https://schema.org/InStock", url: location.href }
   };
   const s = document.createElement("script");
