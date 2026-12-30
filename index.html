@@ -3,97 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>توقيت TAWQEET | ساعات أصلية بضمان حقيقي</title>
-<meta name="description" content="توقيت: متجر ساعات أصلية بأسعار واضحة، ضمان سنتين، شحن لكل مصر، وطلب سريع عبر واتساب.">
-<meta property="og:title" content="توقيت TAWQEET | ساعات أصلية">
+<title>توقيت TAWQEET | ساعات أصلية بضمان سنتين</title>
+<meta name="description" content="توقيت: متجر ساعات أصلية بأسعار واضحة، ضمان سنتين، شحن لكل مصر، ودفع عند الاستلام. اطلب من واتساب في دقيقة.">
+<link rel="canonical" href="https://faresdief.github.io/tawqeet-watch-store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="توقيت TAWQEET">
+<meta property="og:title" content="توقيت TAWQEET | ساعات أصلية بضمان سنتين">
 <meta property="og:description" content="أسعار واضحة، ضمان سنتين، شحن لكل مصر. اطلب من واتساب في دقيقة.">
-<meta property="og:image" content="og.jpg">
-<meta name="theme-color" content="#0a0a0a">
+<meta property="og:image" content="https://faresdief.github.io/tawqeet-watch-store/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://faresdief.github.io/tawqeet-watch-store/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://faresdief.github.io/tawqeet-watch-store/og.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
-<div class="bar"><span>شحن لكل المحافظات خلال ٢ إلى ٤ أيام</span><span>ضمان سنتين</span><span>الدفع عند الاستلام</span></div>
+<a class="skip" href="#main">تخطي للمحتوى</a>
+<div class="bar"><span>ضمان سنتين</span><span>الدفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>شحن لكل المحافظات خلال ٢ إلى ٤ أيام</span></div>
 <header class="hd" id="hd">
-  <a class="logo" href="#top"><b>TAWQEET</b><small>توقيت للساعات</small></a>
+  <a class="logo" href="index.html"><b>TAWQEET</b><small>توقيت للساعات</small></a>
   <nav><a href="#shop">المجموعة</a><a href="#why">ليه توقيت</a><a href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
-  <button class="cartbtn" id="cartBtn" aria-label="السلة">السلة <span id="cnt">٠</span></button>
+  <div class="hact">
+    <button class="ico" id="searchBtn" aria-label="ابحث في المجموعة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+    <a class="ico" id="favBtn" href="#shop" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg><span class="badge" id="favCnt" hidden>٠</span></a>
+    <button class="cartbtn" id="cartBtn" aria-label="السلة">السلة <span id="cnt" aria-live="polite">٠</span></button>
+  </div>
 </header>
-<main id="top">
+<main id="main">
+
 <section class="hero">
-  <img class="hero-bg" src="hero-watch.jpg" width="1200" height="1500" alt="ساعة توقيت ستانلس ستيل بمينا أسود على خلفية داكنة">
+  <img class="hero-bg" src="hero-watch.jpg" width="1200" height="1500" fetchpriority="high" alt="ساعة توقيت ستانلس ستيل بمينا أسود على خلفية داكنة">
+  <span class="hero-glow" aria-hidden="true"></span>
   <div class="hero-in">
     <div class="hero-txt">
-      <h1>ساعات أصلية بضمان سنتين<br>وتوصيل لكل المحافظات</h1>
+      <h1>ساعات أصلية<br>بضمان سنتين</h1>
       <p class="lead">مختارة واحدة واحدة: أوتوماتيك وكوارتز، بسعر مكتوب قدامك، وفاتورة وكارت ضمان مع كل ساعة.</p>
       <div class="cta"><a class="btn solid" href="#shop">شوف المجموعة</a><a class="btn link" id="waTop" href="#">اسأل على واتساب</a></div>
-      <ul class="stats"><li><b>٨ ساعات</b><span>في المجموعة</span></li><li><b>من ١٬٦٥٠ لـ ٧٬٤٠٠ ج.م</b><span>نطاق الأسعار</span></li><li><b>ضمان سنتين</b><span>على الماكينة</span></li></ul>
+      <ul class="stats">
+        <li><b>٨ ساعات</b><span>في المجموعة</span></li>
+        <li><b>من ١٬٦٥٠ لـ ٧٬٤٠٠ ج.م</b><span>نطاق الأسعار</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="shop">
-  <div class="head"><h2>اختار ساعتك</h2></div>
-  <div class="tools">
-    <div class="chips" id="chips"></div>
-    <select id="sort" aria-label="ترتيب"><option value="">الترتيب</option><option value="asc">الأرخص</option><option value="desc">الأغلى</option><option value="rate">الأعلى تقييم</option></select>
-    <input id="q" type="search" placeholder="ابحث باسم الساعة" aria-label="ابحث باسم الساعة">
+<section class="sec shop" id="shop">
+  <div class="wrap">
+    <div class="head rv"><h2>اختار ساعتك</h2></div>
+
+    <div class="toolbar rv">
+      <label class="srch"><span class="visually-hidden">ابحث باسم الساعة</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="ابحث باسم الساعة" autocomplete="off">
+      </label>
+      <label class="sel"><span class="visually-hidden">ترتيب</span>
+        <select id="sort"><option value="">الترتيب</option><option value="asc">الأرخص</option><option value="desc">الأغلى</option></select>
+      </label>
+      <button class="btn outline filterbtn" id="filterBtn" aria-expanded="false" aria-controls="filters">فلتر</button>
+    </div>
+
+    <div class="applied" id="applied" hidden></div>
+
+    <div class="filters" id="filters" aria-label="فلاتر">
+      <div class="fgroup">
+        <p class="flabel">التصنيف</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="fgroup">
+        <p class="flabel">نوع الماكينة</p>
+        <div class="chips" id="machines"></div>
+      </div>
+      <div class="fgroup">
+        <p class="flabel">حجم العلبة</p>
+        <div class="chips" id="sizes"></div>
+      </div>
+      <div class="fgroup">
+        <p class="flabel">السعر (ج.م)</p>
+        <div class="prices">
+          <label>من <input id="min" type="number" inputmode="numeric" min="1650" max="7400" step="50" placeholder="١٦٥٠"></label>
+          <label>لـ <input id="max" type="number" inputmode="numeric" min="1650" max="7400" step="50" placeholder="٧٤٠٠"></label>
+        </div>
+      </div>
+      <div class="sheetfoot">
+        <button class="btn solid full" id="sheetDone">اعرض <span id="sheetCount">٨ ساعات</span></button>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="grid rv" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p>ما فيش ساعات بالفلاتر دي.</p>
+      <button class="btn outline" id="clearFilters">امسح الفلاتر</button>
+    </div>
   </div>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>مفيش نتيجة. جرب فلتر تاني.</p>
 </section>
 
-<section class="sec dark" id="why">
-  <div class="head"><h2>أربع حاجات بنوعد بيها</h2></div>
-  <div class="why">
-    <div>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-      <h3>أصلية ١٠٠٪</h3><p>كل ساعة معاها فاتورة وكارت الضمان.</p>
-    </div>
-    <div>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor" stroke="none"/></svg></span>
-      <h3>سعر واضح</h3><p>السعر اللي تشوفه هو اللي تدفعه.</p>
-    </div>
-    <div>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span>
-      <h3>استبدال ١٤ يوم</h3><p>مش عاجبك؟ بدلها من غير جدال.</p>
-    </div>
-    <div>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-      <h3>صيانة بعد البيع</h3><p>تنضيف وتغيير استيك وبطارية بأسعار رمزية.</p>
+<section class="statement grain" aria-label="شعار توقيت">
+  <p data-words>كل ثانية ليها تفصيلة</p>
+</section>
+
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <figure class="story-img rv"><img src="p3.webp" width="900" height="1125" loading="lazy" decoding="async" alt="ساعة توقيت أصلية بحركة أوتوماتيك"></figure>
+      <div class="story-txt rv">
+        <p class="eyebrow">الحكاية</p>
+        <p class="story-p">كل ساعة في توقيت أصلية، ومعاها فاتورة وكارت ضمان سنتين على الماكينة. وبعد البيع، بنغيّر الاستيك والبطارية وننضّف الساعة بأسعار رمزية.</p>
+        <a class="btn link story-link" href="#shop">اتفرج على المجموعة</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq">
-  <div class="head"><h2>الأكتر سؤالًا</h2></div>
-  <div class="faq">
-    <details><summary>الساعات أصلية؟</summary><p>أيوه، وكل ساعة بفاتورة وضمان سنتين.</p></details>
-    <details><summary>أطلب إزاي؟</summary><p>ضيف الساعة للسلة واضغط "اطلب عبر واتساب"، وهنأكد معاك العنوان.</p></details>
-    <details><summary>الشحن بكام وبياخد قد إيه؟</summary><p>من ٢ إلى ٤ أيام لكل المحافظات، والشحن مجاني فوق ٢٠٠٠ جنيه.</p></details>
-    <details><summary>ينفع أرجّع؟</summary><p>استبدال خلال ١٤ يوم لو الساعة بحالتها.</p></details>
+<section class="sec promises" id="why">
+  <div class="wrap">
+    <div class="head rv"><h2>أربع حاجات بنوعد بيها</h2></div>
+    <div class="pr-grid">
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠١</span><h3>أصلية ١٠٠٪</h3><p>كل ساعة معاها فاتورة وكارت الضمان.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٢</span><h3>سعر واضح</h3><p>السعر اللي تشوفه هو اللي تدفعه.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٣</span><h3>استبدال ١٤ يوم</h3><p>مش عاجبك؟ بدلها من غير جدال.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٤</span><h3>صيانة بعد البيع</h3><p>تنضيف وتغيير استيك وبطارية بأسعار رمزية.</p></article>
+    </div>
   </div>
 </section>
 
-<section class="cont" id="contact">
-  <div>
+<section class="sec faq-sec" id="faq">
+  <div class="wrap">
+    <div class="head rv"><h2>الأكتر سؤالًا</h2></div>
+    <div class="faq rv">
+      <details><summary>الساعات أصلية؟</summary><p>أيوه، وكل ساعة بفاتورة وضمان سنتين.</p></details>
+      <details><summary>أطلب إزاي؟</summary><p>ضيف الساعة للسلة واضغط "اطلب عبر واتساب"، وهنأكد معاك العنوان.</p></details>
+      <details><summary>الشحن بكام وبياخد قد إيه؟</summary><p>من ٢ إلى ٤ أيام لكل المحافظات، والشحن مجاني فوق ٢٠٠٠ جنيه.</p></details>
+      <details><summary>ينفع أرجّع؟</summary><p>استبدال خلال ١٤ يوم لو الساعة بحالتها. <a href="return.html">تفاصيل الاستبدال</a></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cont grain" id="contact">
+  <div class="rv">
     <h2>جاهز تطلب؟</h2>
     <p>كلمنا على واتساب ونرد في دقايق.</p>
     <a class="btn solid" id="waBot" href="#">ابدأ المحادثة</a>
   </div>
 </section>
 </main>
-<footer class="ft"><b>TAWQEET</b><span>© ٢٠٢٦ توقيت. موقع تجريبي لعرض الشكل.</span></footer>
 
-<div class="modal" id="modal" hidden><div class="box"><button class="x" id="mx" aria-label="إغلاق">×</button><div id="mbody"></div></div></div>
-<aside class="drawer" id="drawer" aria-hidden="true">
-  <div class="dh"><b>سلتك</b><button class="x" id="dx" aria-label="إغلاق">×</button></div>
+<footer class="ft">
+  <div class="ft-grid">
+    <div>
+      <b class="ft-logo">TAWQEET</b>
+      <p>ساعات أصلية بضمان سنتين، وتوصيل لكل المحافظات.</p>
+    </div>
+    <nav aria-label="روابط">
+      <h3>روابط</h3>
+      <a href="index.html#shop">المجموعة</a>
+      <a href="index.html#shop?fav=1" id="ftFav">المفضلة</a>
+      <a href="index.html#faq">أسئلة</a>
+      <a href="index.html#contact">تواصل</a>
+    </nav>
+    <nav aria-label="السياسات">
+      <h3>السياسات</h3>
+      <a href="return.html">الإرجاع والاستبدال</a>
+      <a href="warranty.html">الضمان</a>
+      <a href="shipping.html">الشحن والتوصيل</a>
+      <a href="cod.html">الدفع عند الاستلام</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+    </nav>
+    <div>
+      <h3>تواصل</h3>
+      <a id="waFt" href="#">واتساب</a>
+      <p>البريد: [يكمله صاحب المتجر]</p>
+      <p>ساعات العمل: [يكمله صاحب المتجر]</p>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© ٢٠٢٦ توقيت. موقع تجريبي لعرض الشكل.</span>
+    <a href="#main">رجوع للأعلى</a>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="dh"><b id="cartTitle">سلة التسوق <span id="cartTitleCount"></span></b><button class="x" id="drawerClose" aria-label="إغلاق السلة">×</button></div>
   <div class="items" id="items"></div>
-  <div class="df"><div class="tot"><span>الإجمالي</span><b id="tot">٠</b></div><a class="btn solid full" id="order" href="#">اطلب عبر واتساب</a><p class="mini">لا يتم الدفع الآن. نأكد الطلب على واتساب.</p></div>
+  <div class="df">
+    <dl class="sum">
+      <div><dt>المجموع</dt><dd id="sumTotal">٠ ج.م</dd></div>
+      <div><dt>رسوم التوصيل</dt><dd id="sumShip">—</dd></div>
+      <div><dt>الدفع</dt><dd>عند الاستلام</dd></div>
+      <div class="grand"><dt>الإجمالي</dt><dd id="sumGrand">٠ ج.م</dd></div>
+    </dl>
+    <button class="btn solid full" id="order">اطلب عبر واتساب</button>
+    <button class="btn link full" id="continue">كمّل التسوق</button>
+  </div>
 </aside>
 <div class="ov" id="ov"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="box order-box">
+    <button class="x" id="orderClose" aria-label="إغلاق">×</button>
+    <div data-step="form">
+      <h2 id="orderTitle">تأكيد الطلب</h2>
+      <p class="mini">الدفع عند الاستلام. هنكلمك على الرقم اللي هتكتبه لتأكيد الطلب.</p>
+      <form id="orderForm" novalidate>
+        <label class="fld"><span>الاسم</span><input id="fName" name="name" autocomplete="name" required><em class="err" id="fNameErr" hidden></em></label>
+        <label class="fld"><span>الموبايل</span><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required><em class="err" id="fPhoneErr" hidden></em><small>هنكلمك على الرقم ده لتأكيد الطلب</small></label>
+        <label class="fld"><span>المحافظة</span>
+          <select id="fGov" name="gov" required><option value="">اختار المحافظة</option></select>
+          <em class="err" id="fGovErr" hidden></em>
+        </label>
+        <label class="fld"><span>المنطقة</span><input id="fArea" name="area" autocomplete="address-level3" required><em class="err" id="fAreaErr" hidden></em></label>
+        <label class="fld"><span>العنوان بالتفصيل</span><input id="fAddr" name="address" autocomplete="street-address" required><em class="err" id="fAddrErr" hidden></em></label>
+        <label class="fld"><span>ملاحظة (اختياري)</span><input id="fNote" name="note"></label>
+        <p class="mini">بإرسال الطلب، الرسالة بتتفتح على واتساب ومحتاج تبعتا هناك عشان نأكدها.</p>
+        <button class="btn solid full" type="submit" id="sendBtn">ابعت الطلب على واتساب</button>
+      </form>
+    </div>
+    <div data-step="done" hidden>
+      <h2 id="orderDone" tabindex="-1">تم تسجيل طلبك</h2>
+      <p class="ordno">رقم الطلب: <b id="orderNo">—</b></p>
+      <p id="doneText"></p>
+      <ol class="next">
+        <li>بعت الرسالة اللي فتحت على واتساب.</li>
+        <li>هنرد عليك لتأكيد العنوان والميعاد.</li>
+        <li>الدفع عند الاستلام.</li>
+      </ol>
+      <a class="btn solid full" id="again" href="#" target="_blank" rel="noopener">افتح واتساب تاني</a>
+      <button class="btn outline full" id="copyMsg">انسخ الرسالة</button>
+      <textarea id="confirmMsg" class="sr-only" readonly aria-label="نص رسالة الطلب"></textarea>
+      <button class="btn link full" id="orderBack">رجوع للمتجر</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-words]').forEach(function(el){
+    var words=el.textContent.trim().split(/\s+/);el.textContent='';
+    words.forEach(function(w,i){var s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i);el.appendChild(s)});
+  });
+  var targets=[].slice.call(document.querySelectorAll('.rv,[data-words]'));
+  if(reduce||!('IntersectionObserver' in window)){targets.forEach(function(t){t.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.12});
+  targets.forEach(function(t){io.observe(t)});
+})();
+</script>
 </body>
 </html>
