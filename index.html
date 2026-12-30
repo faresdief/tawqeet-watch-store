@@ -19,8 +19,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-watch.webp" fetchpriority="high">
+<link rel="stylesheet" href="fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="tajawal-400-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="reem-kufi-600-arabic.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className="js"</script>
 </head>
@@ -39,7 +41,7 @@
 <main id="main">
 
 <section class="hero">
-  <img class="hero-bg" src="hero-watch.jpg" width="1200" height="1500" fetchpriority="high" alt="ساعة توقيت ستانلس ستيل بمينا أسود على خلفية داكنة">
+  <img class="hero-bg" src="hero-watch.webp" width="1200" height="1500" fetchpriority="high" decoding="async" alt="ساعة توقيت ستانلس ستيل بمينا أسود على خلفية داكنة">
   <span class="hero-glow" aria-hidden="true"></span>
   <div class="hero-in">
     <div class="hero-txt">
