@@ -30,12 +30,12 @@
 <a class="skip" href="#main">تخطي للمحتوى</a>
 <div class="bar"><span>ضمان سنتين</span><span>الدفع عند الاستلام</span><span>استبدال ١٤ يوم</span><span>شحن لكل المحافظات خلال ٢ إلى ٤ أيام</span></div>
 <header class="hd" id="hd">
+  <nav class="hd-nav" aria-label="روابط"><a href="#shop">المجموعة</a><a href="#why">ليه توقيت</a><a href="#faq">أسئلة</a></nav>
   <a class="logo" href="index.html"><b>TAWQEET</b><small>توقيت للساعات</small></a>
-  <nav><a href="#shop">المجموعة</a><a href="#why">ليه توقيت</a><a href="#faq">أسئلة</a><a href="#contact">تواصل</a></nav>
   <div class="hact">
     <button class="ico" id="searchBtn" aria-label="ابحث في المجموعة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
     <a class="ico" id="favBtn" href="#shop" aria-label="المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg><span class="badge" id="favCnt" hidden>٠</span></a>
-    <button class="cartbtn" id="cartBtn" aria-label="السلة">السلة <span id="cnt" aria-live="polite">٠</span></button>
+    <button class="cartbtn ico-cart" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cnt" aria-live="polite">٠</span></button>
   </div>
 </header>
 <main id="main">
@@ -45,9 +45,9 @@
   <span class="hero-glow" aria-hidden="true"></span>
   <div class="hero-in">
     <div class="hero-txt">
-      <h1>ساعات أصلية<br>بضمان سنتين</h1>
+      <h1>ساعات أصلية،<br>بضمان سنتين.</h1>
       <p class="lead">مختارة واحدة واحدة: أوتوماتيك وكوارتز، بسعر مكتوب قدامك، وفاتورة وكارت ضمان مع كل ساعة.</p>
-      <div class="cta"><a class="btn solid" href="#shop">شوف المجموعة</a><a class="btn link" id="waTop" href="#">اسأل على واتساب</a></div>
+      <div class="cta"><a class="btn solid" href="#shop">شوف المجموعة</a><a class="btn outline" href="#why">ليه توقيت</a></div>
       <ul class="stats">
         <li><b>٨ ساعات</b><span>في المجموعة</span></li>
         <li><b>من ١٬٦٥٠ لـ ٧٬٤٠٠ ج.م</b><span>نطاق الأسعار</span></li>
@@ -107,6 +107,19 @@
   </div>
 </section>
 
+
+<section class="sec cats" id="cats">
+  <div class="wrap">
+    <div class="head rv"><h2>تصنيفات</h2></div>
+    <div class="cat-grid rv">
+      <a class="cat" href="?cat=كلاسيك#shop"><img src="p3.webp" width="600" height="750" loading="lazy" alt="ساعات كلاسيك"><span>كلاسيك<small>٣ ساعات</small></span></a>
+      <a class="cat" href="?cat=سبورت#shop"><img src="p8.webp" width="600" height="750" loading="lazy" alt="ساعات سبورت"><span>سبورت<small>٣ ساعات</small></span></a>
+      <a class="cat" href="?cat=عصري#shop"><img src="p4.webp" width="600" height="750" loading="lazy" alt="ساعات عصرية"><span>عصري<small>٢ ساعة</small></span></a>
+      <a class="cat" href="#shop"><img src="p6.webp" width="600" height="750" loading="lazy" alt="كل الساعات"><span>كل المجموعة<small>٨ ساعات</small></span></a>
+    </div>
+  </div>
+</section>
+
 <section class="statement grain" aria-label="شعار توقيت">
   <p data-words>كل ثانية ليها تفصيلة</p>
 </section>
@@ -124,14 +137,30 @@
   </div>
 </section>
 
+
+<section class="sec feat" id="featured">
+  <div class="wrap">
+    <div class="feat-grid rv">
+      <figure class="feat-img"><img src="p8.webp" width="900" height="1125" loading="lazy" alt="نايت دايفر — ساعة أوتوماتيك بمقاومة ٢٠٠ م"></figure>
+      <div class="feat-txt">
+        <p class="eyebrow">الساعة المميزة</p>
+        <h2>نايت دايفر</h2>
+        <p class="feat-spec">أوتوماتيك · مقاوم للماء ٢٠٠ م · ستانلس 316L</p>
+        <p class="feat-price">٧٬٤٠٠ ج.م</p>
+        <a class="btn solid" href="product.html?id=4">شوف نايت دايفر</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec promises" id="why">
   <div class="wrap">
-    <div class="head rv"><h2>أربع حاجات بنوعد بيها</h2></div>
+    <div class="head rv"><h2>ضمان وتوصيل ودفع</h2></div>
     <div class="pr-grid">
-      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠١</span><h3>أصلية ١٠٠٪</h3><p>كل ساعة معاها فاتورة وكارت الضمان.</p></article>
-      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٢</span><h3>سعر واضح</h3><p>السعر اللي تشوفه هو اللي تدفعه.</p></article>
-      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٣</span><h3>استبدال ١٤ يوم</h3><p>مش عاجبك؟ بدلها من غير جدال.</p></article>
-      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٤</span><h3>صيانة بعد البيع</h3><p>تنضيف وتغيير استيك وبطارية بأسعار رمزية.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠١</span><h3>ضمان سنتين</h3><p>على الماكينة، ومع كل ساعة فاتورة وكارت ضمان.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٢</span><h3>توصيل ٢ إلى ٤ أيام</h3><p>لكل المحافظات، ومجاني فوق ٢٠٠٠ جنيه.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٣</span><h3>الدفع عند الاستلام</h3><p>بتدفع للمندوب وقت ما الساعة توصلك.</p></article>
+      <article class="pr-item rv"><span class="pr-num" aria-hidden="true">٠٤</span><h3>استبدال ١٤ يوم</h3><p>لو الساعة بحالتها. والصيانة بعد البيع بأسعار رمزية.</p></article>
     </div>
   </div>
 </section>
