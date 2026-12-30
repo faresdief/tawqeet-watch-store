@@ -230,6 +230,7 @@ function openDrawer(open) {
   if (!d) return;
   d.classList.toggle("on", open); ov.classList.toggle("on", open);
   d.setAttribute("aria-hidden", !open);
+  try { d.inert = !open } catch (e) {}
   document.body.classList.toggle("locked", open);
   if (open) {
     lastFocus = document.activeElement;
@@ -384,6 +385,9 @@ function renderProduct() {
   $("#buyBtn").onclick = () => { addToCart(x.id, true); openDrawer(true) };
   $("#barAdd").onclick = () => { addToCart(x.id, true); openDrawer(true) };
   $("#pFav").onclick = () => toggleFav(x.id);
+  if ($("#waPdp")) $("#waPdp").href = waLink("السلام عليكم، عايز أسأل عن " + x.n);
+  if ($("#sizeHelp")) $("#sizeHelp").onclick = () => window.open(waLink("السلام عليكم، عايز أعرف المقاس المناسب لـ " + x.n), "_blank", "noopener");
+  if ($("#expertHelp")) $("#expertHelp").onclick = () => window.open(waLink("السلام عليكم، عايز أستشير خبير في " + x.n), "_blank", "noopener");
   paintFavBtn();
 
   const ld = {
@@ -490,6 +494,8 @@ function init() {
   }
 
   /* cart */
+  const drawerEl = $("#drawer");
+  if (drawerEl) { try { drawerEl.inert = true } catch (e) {} }
   renderCart();
   $("#cartBtn")?.addEventListener("click", () => openDrawer(true));
   $("#drawerClose")?.addEventListener("click", () => openDrawer(false));
