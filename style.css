@@ -582,3 +582,15 @@ input,select,textarea{background:rgba(255,255,255,.04)}
     .hero-floor{display:none}
 }
 @media(prefers-reduced-motion:reduce){.hero-ring,.hero-word,.hero-floor{transition:none}}
+
+/* ==== real weight scale (no synthetic bold) ==== */
+.hero h1{font-weight:600;line-height:1.15;letter-spacing:0}
+h2{font-weight:700;line-height:1.25}
+h3{font-weight:500}
+.statement p{font-weight:600}
+.pr b,.pprice,.buylines dd,.buylines .grand dd,.tot,.stats b,.money,.dsum b{font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow,.crumbs,.brand,.flabel,.card .spec,.bar span,.pinfo .pspec{font-weight:500}
+body,p,li,dd,dt,figcaption,.lead{font-weight:400}
+
+.pinfo h1{font-weight:600;line-height:1.2}
+.policy h1,.nf h1{font-weight:700}
