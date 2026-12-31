@@ -588,7 +588,7 @@ input,select,textarea{background:rgba(255,255,255,.04)}
 h2{font-weight:700;line-height:1.25}
 h3{font-weight:500}
 .statement p{font-weight:600}
-.pr b,.pprice,.buylines dd,.buylines .grand dd,.tot,.stats b,.money,.dsum b{font-weight:700;font-variant-numeric:tabular-nums}
+.pr b,.pprice,.buylines dd,.buylines .grand dd,.tot,.stats b,.money,.dsum b{font-weight:700;font-variant-numeric:normal;font-feature-settings:"tnum" 0,"lnum" 0}
 .eyebrow,.crumbs,.brand,.flabel,.card .spec,.bar span,.pinfo .pspec{font-weight:500}
 body,p,li,dd,dt,figcaption,.lead{font-weight:400}
 
