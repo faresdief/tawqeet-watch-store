@@ -606,3 +606,30 @@ body,p,li,dd,dt,figcaption,.lead{font-weight:400}
 @media(max-width:767px) and (prefers-reduced-motion:reduce){
   .bar.rot span{transition:none}
 }
+
+/* ============ motion upgrades — existing elements only (2026-12-31) ============ */
+
+/* 2 — cart "حذف" becomes a press-and-hold control (fill grows while held) */
+.q .rm{position:relative;overflow:hidden;isolation:isolate;touch-action:none;-webkit-user-select:none;user-select:none;transition:color .18s ease}
+.q .rm::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:currentColor;
+  opacity:.32;transform:scaleX(var(--hold,0));transform-origin:100% 50%;transition:transform .05s linear,opacity .2s ease}
+.q .rm.holding{color:#fff}
+.q .rm.holding::before{opacity:.5}
+.q .rm.armed::before{opacity:.75}
+
+/* 10 — favourite heart wobbles when it is toggled */
+@keyframes twHeartPop{
+  0%{transform:scale(1)}
+  22%{transform:scale(.78)}
+  46%{transform:scale(1.22) rotate(-7deg)}
+  64%{transform:scale(.94) rotate(4deg)}
+  80%{transform:scale(1.08) rotate(-2deg)}
+  92%{transform:scale(.98)}
+  100%{transform:scale(1)}
+}
+.fav.tw-pop svg,#pFav.tw-pop svg{animation:twHeartPop .62s cubic-bezier(.22,.68,.32,1) both;transform-origin:50% 50%}
+
+@media (prefers-reduced-motion: reduce){
+  .fav.tw-pop svg,#pFav.tw-pop svg{animation:none}
+  .q .rm::before{transition:none}
+}

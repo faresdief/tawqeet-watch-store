@@ -582,3 +582,170 @@ document.addEventListener("DOMContentLoaded", init);
     else if (bar.classList.contains("rot") && !timer) run();
   });
 })();
+
+/* ============ motion upgrades — existing elements only (2026-12-31) ============ */
+(function () {
+  if (window.__twMotion) return;
+  window.__twMotion = true;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------------
+     2. destructive action: press and hold the cart "حذف" to confirm
+     --------------------------------------------------------------- */
+  var HOLD = 620, holdBtn = null, holdStart = 0, holdRAF = 0, armed = false, holdDone = false;
+
+  function setHold(b, v) { if (b) b.style.setProperty('--hold', v.toFixed(3)) }
+
+  function holdTick(t) {
+    if (!holdBtn) return;
+    var p = Math.min(1, (t - holdStart) / HOLD);
+    setHold(holdBtn, p);
+    if (p >= 1) { holdDone = true; holdBtn.classList.add('armed'); endHold(); return }
+    holdRAF = requestAnimationFrame(holdTick);
+  }
+
+  function endHold() {
+    var b = holdBtn;
+    cancelAnimationFrame(holdRAF);
+    holdBtn = null;
+    if (!b) return;
+    if (holdDone) { armed = true; b.click(); armed = false }
+    b.classList.remove('holding', 'armed');
+    setHold(b, 0);
+    holdDone = false;
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.q .rm');
+    if (!b || (e.button !== undefined && e.button !== 0)) return;
+    holdBtn = b; holdStart = performance.now(); holdDone = false;
+    b.classList.add('holding'); setHold(b, 0);
+    holdRAF = requestAnimationFrame(holdTick);
+  }, true);
+
+  document.addEventListener('pointerup', function () { if (holdBtn && !holdDone) endHold() }, true);
+  document.addEventListener('pointercancel', function () { if (holdBtn && !holdDone) endHold() }, true);
+
+  /* a click that was not produced by a completed hold never reaches the cart */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.q .rm');
+    if (!b || armed || e.detail === 0) return;   /* detail 0 = keyboard, keep it working */
+    e.stopPropagation(); e.preventDefault();
+  }, true);
+
+  /* ---------------------------------------------------------------
+     3. primary buttons lean a few pixels toward the cursor
+     --------------------------------------------------------------- */
+  if (!RM && !matchMedia('(pointer:coarse)').matches) {
+    var MAG = '.btn.solid,.card .add';
+    var magEl = null, magRaf = 0, mx = 0, my = 0, tx = 0, ty = 0, MAX = 5;
+
+    function magLoop() {
+      mx += (tx - mx) * 0.18; my += (ty - my) * 0.18;
+      if (magEl) magEl.style.translate = mx.toFixed(2) + 'px ' + my.toFixed(2) + 'px';
+      if (Math.abs(tx - mx) > 0.08 || Math.abs(ty - my) > 0.08 || tx || ty) {
+        magRaf = requestAnimationFrame(magLoop);
+      } else {
+        magRaf = 0;
+        if (magEl) { magEl.style.translate = ''; magEl = null }
+      }
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target.closest ? e.target.closest(MAG) : null;
+      if (el !== magEl) {
+        if (magEl) magEl.style.translate = '';
+        magEl = el; mx = my = tx = ty = 0;
+      }
+      if (!magEl) return;
+      var r = magEl.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))) * MAX;
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2))) * MAX;
+      if (!magRaf) magRaf = requestAnimationFrame(magLoop);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', function () {
+      if (magEl) magEl.style.translate = '';
+      magEl = null; tx = ty = 0;
+    }, true);
+  }
+
+  /* ---------------------------------------------------------------
+     8. the search field grows out of the header search icon
+     --------------------------------------------------------------- */
+  var sb = document.getElementById('searchBtn'), q = document.getElementById('q');
+  if (sb && q) {
+    sb.addEventListener('click', function () {
+      if (RM) return;
+      var a = sb.getBoundingClientRect(), b = q.getBoundingClientRect();
+      if (!b.width || !a.width) return;
+      var dx = (a.left + a.width / 2) - (b.left + b.width / 2);
+      var dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      var sx = Math.max(0.1, a.width / b.width), sy = Math.max(0.45, a.height / b.height);
+      var rad = getComputedStyle(q).borderRadius;
+      q.animate([
+        { transformOrigin: '50% 50%', transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')', opacity: 0.15, borderRadius: '999px' },
+        { transformOrigin: '50% 50%', transform: 'translate(0,0) scale(1.015,1.015)', opacity: 1, borderRadius: rad, offset: 0.72 },
+        { transformOrigin: '50% 50%', transform: 'none', opacity: 1, borderRadius: rad }
+      ], { duration: 560, easing: 'cubic-bezier(.18,.9,.22,1.04)' });
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     9. numbers tilt while the page is scrolling fast
+     --------------------------------------------------------------- */
+  if (!RM) {
+    var NUM = '.stats b,.card .pr b,#sumTotal,#buyTotal';
+    var lastY = window.scrollY || 0, lastT = performance.now(), vel = 0, nraf = 0, els = [], watch = 0;
+
+    function numLoop() {
+      vel *= 0.88;
+      var deg = Math.max(-9, Math.min(9, vel * 1.6));
+      if (Math.abs(deg) < 0.05) { deg = 0 }
+      els.forEach(function (el) { el.style.rotate = deg ? deg.toFixed(2) + 'deg' : '' });
+      if (deg !== 0 || Math.abs(vel) > 0.02) nraf = requestAnimationFrame(numLoop);
+      else { nraf = 0; els.forEach(function (el) { el.style.rotate = '' }) }
+    }
+
+    addEventListener('scroll', function () {
+      var y = window.scrollY || 0, t = performance.now();
+      var dt = Math.max(8, t - lastT);
+      vel = (y - lastY) / dt * 16;          /* px per frame, signed */
+      lastY = y; lastT = t;
+      if (!nraf) {
+        els = Array.prototype.slice.call(document.querySelectorAll(NUM));
+        if (!els.length) return;
+        nraf = requestAnimationFrame(numLoop);
+      }
+      /* the numbers always come back upright shortly after the page stops */
+      clearTimeout(watch);
+      watch = setTimeout(function () {
+        vel = 0;
+        els.forEach(function (el) { el.style.rotate = '' });
+      }, 620);
+    }, { passive: true });
+  }
+
+  /* ---------------------------------------------------------------
+     10. heart / favourite fills and wobbles
+     --------------------------------------------------------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.fav,#pFav');
+    if (!b || RM) return;
+    var id = b.dataset && b.dataset.fav;
+    /* the grid is re-rendered on toggle, so pop the node that ends up on screen */
+    requestAnimationFrame(function () {
+      var t = id ? document.querySelector('.fav[data-fav="' + id + '"]') : b;
+      if (!t || !t.isConnected) t = b;
+      if (!t) return;
+      t.classList.remove('tw-pop');
+      void t.offsetWidth;
+      t.classList.add('tw-pop');
+    });
+  }, true);
+
+  document.addEventListener('animationend', function (e) {
+    var b = e.target.closest && e.target.closest('.fav,#pFav');
+    if (b) b.classList.remove('tw-pop');
+  }, true);
+})();
