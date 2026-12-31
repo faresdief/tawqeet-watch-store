@@ -556,3 +556,29 @@ function init() {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* announcement bar: rotate one message at a time on mobile (soft fade, no motion under reduced-motion) */
+(function () {
+  var bar = document.querySelector(".bar");
+  if (!bar) return;
+  var items = Array.prototype.slice.call(bar.querySelectorAll("span"));
+  if (items.length < 2) return;
+  var mq = window.matchMedia("(max-width:767px)");
+  var rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var i = 0, timer = null, DWELL = 4500;
+  function show(n) { items.forEach(function (s, k) { s.classList.toggle("on", k === n) }) }
+  function clear() { if (timer) { clearInterval(timer); timer = null } }
+  function stop() { clear(); bar.classList.remove("rot"); items.forEach(function (s) { s.classList.remove("on") }); i = 0 }
+  function run() { clear(); timer = setInterval(function () { i = (i + 1) % items.length; show(i) }, DWELL) }
+  function start() {
+    stop();
+    if (!mq.matches || rm.matches) return;
+    bar.classList.add("rot"); show(0); run();
+  }
+  start();
+  if (mq.addEventListener) { mq.addEventListener("change", start); rm.addEventListener("change", start) }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) clear();
+    else if (bar.classList.contains("rot") && !timer) run();
+  });
+})();
