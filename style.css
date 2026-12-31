@@ -594,3 +594,15 @@ body,p,li,dd,dt,figcaption,.lead{font-weight:400}
 
 .pinfo h1{font-weight:600;line-height:1.2}
 .policy h1,.nf h1{font-weight:700}
+
+/* ==== mobile announcement bar: one message, soft fade, fixed height (no CLS) ==== */
+@media(max-width:767px){
+  .bar{display:grid;justify-content:center;justify-items:center;align-items:center;flex-wrap:nowrap;overflow:hidden;height:36px;padding:0;font-size:11.5px;font-weight:500;letter-spacing:0;text-align:center;-webkit-mask-image:none;mask-image:none}
+  .bar span{grid-area:1/1;padding:0 14px;border:0;font-size:11.5px;line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .bar:not(.rot) span:not(:first-child){display:none}
+  .bar.rot span{opacity:0;transition:opacity .5s ease}
+  .bar.rot span.on{opacity:1}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){
+  .bar.rot span{transition:none}
+}
