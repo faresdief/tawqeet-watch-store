@@ -20,6 +20,21 @@
 <link rel="preload" as="font" type="font/woff2" href="readex-400-arabic.woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.className="js"</script>
+<style>
+/* ===== motion layer (from the reel): curtain page transition + scale/fade confirmation card ===== */
+@keyframes mvCurtainUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes mvCurtainOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+#curtain{position:fixed;inset:0;z-index:120;background:#0f1a2b;transform:translateY(100%);pointer-events:none;opacity:.98}
+#curtain.run{animation:mvCurtainUp .28s cubic-bezier(.4,0,.2,1) forwards}
+#curtain.out{animation:mvCurtainOut .3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes mvCardIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+[data-step="done"]{animation:mvCardIn 1s cubic-bezier(.22,.61,.36,1) both}
+.confirm-card{animation:mvCardIn 1s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion: reduce){
+  #curtain{display:none}
+  [data-step="done"],.confirm-card{animation:none !important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">تخطي للمحتوى</a>
@@ -178,6 +193,33 @@
   </div>
 </div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
+
+<script>
+/* motion layer: curtain page transition (internal pages + cart) */
+(function(){
+  if(window.__mvLayer) return; window.__mvLayer = true;
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var c = document.createElement("div"); c.id="curtain"; c.setAttribute("aria-hidden","true"); document.body.appendChild(c);
+  function run(cb){
+    if(RM){ if(cb) cb(); return; }
+    c.classList.remove("out"); c.classList.add("run");
+    setTimeout(function(){
+      if(cb) cb();
+      c.classList.remove("run"); c.classList.add("out");
+      setTimeout(function(){ c.classList.remove("out"); }, 340);
+    }, 290);
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href$=".html"], a[href*=".html#"], #cartBtn') : null;
+    if(!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var href = a.getAttribute("href") || "";
+    if(href.indexOf("wa.me") > -1 || href.charAt(0) === "#") return;
+    if(a.id === "cartBtn"){ e.preventDefault(); e.stopPropagation(); run(function(){ a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true})); }); return; }
+    e.preventDefault(); e.stopPropagation(); run(function(){ location.href = a.href; });
+  }, true);
+})();
+</script>
+
 </body>
 </html>
