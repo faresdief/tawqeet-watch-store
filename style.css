@@ -633,3 +633,12 @@ body,p,li,dd,dt,figcaption,.lead{font-weight:400}
   .fav.tw-pop svg,#pFav.tw-pop svg{animation:none}
   .q .rm::before{transition:none}
 }
+
+/* ---------- شريط الشحن المجاني في السلة ---------- */
+.shipbar{margin:0 0 14px}
+.shipbar[hidden]{display:none}
+.shipbar-t{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.shipbar-t b{color:var(--white);font-weight:500}
+.shipbar-track{height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.shipbar-track span{display:block;height:100%;width:0;border-radius:999px;background:var(--accent,#c8b49a);transition:width .45s cubic-bezier(.4,0,.2,1)}
+.shipbar.is-free .shipbar-t{color:var(--accent,#c8b49a)}

@@ -215,6 +215,20 @@ function renderCart() {
   const order = $("#order");
   order.disabled = !ids.length;
   $("#cartTitleCount").textContent = ids.length ? `(${ar(cartCount())})` : "";
+  const bar = $("#shipBar");
+  if (bar) {
+    if (!ids.length) {
+      bar.hidden = true;
+    } else {
+      const left = Math.max(0, FREE_OVER - total);
+      bar.hidden = false;
+      bar.classList.toggle("is-free", left === 0);
+      $("#shipBarText").innerHTML = left === 0
+        ? "شحن مجاني ✓"
+        : `باقي لك <b>${money(left)}</b> والشحن مجاني`;
+      $("#shipBarFill").style.width = (left === 0 ? 100 : Math.min(100, Math.max(4, (total / FREE_OVER) * 100))) + "%";
+    }
+  }
 }
 
 function addToCart(id, silent) {
